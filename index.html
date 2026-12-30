@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff2f6">
+<meta name="robots" content="noindex, nofollow">
+<title>هدية صغيرة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --rose:#e4587f;
+    --rose-deep:#b23a63;
+    --plum:#4a2236;
+    --blush:#ffe4ec;
+    --cream:#fff7ef;
+    --gold:#c99a5b;
+    --glass:rgba(255,255,255,.66);
+    --shadow:0 18px 45px -20px rgba(150,55,90,.45);
+    --radius:26px;
+    --font-body:"Cairo","Segoe UI",Tahoma,sans-serif;
+    --font-display:"Aref Ruqaa","Amiri",Georgia,serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:var(--font-body);
+    color:var(--plum);
+    background:
+      radial-gradient(120% 80% at 15% 0%, #fff8fb 0%, rgba(255,248,251,0) 60%),
+      radial-gradient(100% 70% at 90% 8%, #ffe3ee 0%, rgba(255,227,238,0) 55%),
+      radial-gradient(90% 70% at 50% 105%, #ffe9d9 0%, rgba(255,233,217,0) 60%),
+      linear-gradient(180deg,#fff6f9 0%,#ffeef4 45%,#fdeaf1 100%);
+    background-attachment:fixed;
+    overflow:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:radial-gradient(rgba(228,88,127,.055) 1px, transparent 1px);
+    background-size:22px 22px;
+    mask-image:radial-gradient(circle at 50% 30%, #000 20%, transparent 78%);
+    -webkit-mask-image:radial-gradient(circle at 50% 30%, #000 20%, transparent 78%);
+  }
+
+  /* ---------- floating hearts ---------- */
+  .hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+  .hearts i{
+    position:absolute;bottom:-12vh;
+    width:14px;height:14px;
+    background:var(--rose);
+    opacity:.16;
+    border-radius:50% 50% 0 50%;
+    transform:rotate(45deg);
+    animation:floatUp linear infinite;
+    filter:blur(.2px);
+  }
+  .hearts i:nth-child(3n){background:var(--gold);opacity:.13}
+  .hearts i:nth-child(4n){width:9px;height:9px;opacity:.22}
+  @keyframes floatUp{
+    0%{transform:translateY(0) rotate(45deg) scale(.9);opacity:0}
+    12%{opacity:.22}
+    100%{transform:translateY(-118vh) rotate(45deg) scale(1.15);opacity:0}
+  }
+
+  /* ---------- stage / screens ---------- */
+  .stage{position:relative;z-index:2;height:100dvh;width:100%;display:grid;place-items:center;padding:22px}
+  .screen{
+    grid-area:1/1;
+    width:100%;max-width:460px;
+    opacity:0;visibility:hidden;
+    transform:translateY(18px) scale(.985);
+    transition:opacity .55s ease, transform .55s cubic-bezier(.2,.8,.2,1), visibility .55s;
+    max-height:calc(100dvh - 44px);
+    overflow-y:auto;overflow-x:hidden;
+    scrollbar-width:none;
+    padding:4px 2px 8px;
+  }
+  .screen::-webkit-scrollbar{display:none}
+  .screen.is-active{opacity:1;visibility:visible;transform:none}
+
+  .card{
+    background:var(--glass);
+    border:1px solid rgba(255,255,255,.85);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    backdrop-filter:blur(16px) saturate(1.1);
+    -webkit-backdrop-filter:blur(16px) saturate(1.1);
+    padding:26px 22px;
+  }
+
+  h1,h2,.display{font-family:var(--font-display);font-weight:700;line-height:1.5;margin:0}
+  p{margin:0;line-height:1.9}
+  .muted{color:#8a6072;font-size:14.5px}
+
+  .btn{
+    appearance:none;border:0;cursor:pointer;
+    font-family:var(--font-body);font-weight:700;font-size:16px;
+    color:#fff;padding:14px 30px;border-radius:999px;
+    background:linear-gradient(135deg,#f0789c 0%,var(--rose) 45%,var(--rose-deep) 100%);
+    box-shadow:0 14px 26px -12px rgba(178,58,99,.75), inset 0 1px 0 rgba(255,255,255,.45);
+    transition:transform .18s ease, box-shadow .18s ease;
+    display:inline-flex;align-items:center;gap:9px;
+  }
+  .btn:active{transform:translateY(1px) scale(.985)}
+  .btn.ghost{
+    background:rgba(255,255,255,.6);color:var(--rose-deep);
+    border:1px solid rgba(228,88,127,.35);
+    box-shadow:none;font-weight:600;font-size:14px;padding:11px 22px;
+  }
+  .btn .ic{font-size:17px;line-height:1}
+
+  /* ---------- 1. search ---------- */
+  #s-search{text-align:center}
+  .search-wrap{padding-top:8px}
+  .kicker{
+    font-size:12.5px;letter-spacing:.16em;color:#b57e95;
+    text-transform:uppercase;margin-bottom:14px;
+  }
+  .search-box{
+    display:flex;align-items:center;gap:8px;
+    background:#fff;border:1px solid rgba(228,88,127,.22);
+    border-radius:999px;padding:6px 8px 6px 6px;
+    box-shadow:0 12px 30px -18px rgba(178,58,99,.55);
+    transition:box-shadow .25s ease, border-color .25s ease;
+  }
+  .search-box:focus-within{border-color:rgba(228,88,127,.55);box-shadow:0 16px 36px -18px rgba(178,58,99,.7)}
+  .search-box input{
+    flex:1;border:0;outline:0;background:transparent;
+    font-family:var(--font-body);font-size:16px;color:var(--plum);
+    padding:12px 14px;min-width:0;
+  }
+  .search-box input::placeholder{color:#c39cab}
+  .search-go{
+    border:0;cursor:pointer;flex:none;
+    width:44px;height:44px;border-radius:50%;
+    background:linear-gradient(135deg,#f0789c,var(--rose-deep));
+    color:#fff;font-size:18px;display:grid;place-items:center;
+    box-shadow:0 10px 20px -10px rgba(178,58,99,.8);
+  }
+  .shake{animation:shake .42s ease}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+  .search-hint{min-height:22px;margin-top:12px;font-size:13.5px;color:#a97a8c}
+
+  .searching{display:none;align-items:center;justify-content:center;gap:8px;margin-top:22px;color:var(--rose-deep);font-size:15px}
+  .searching.on{display:flex}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--rose);animation:bounce 1s infinite ease-in-out}
+  .dot:nth-child(2){animation-delay:.15s}
+  .dot:nth-child(3){animation-delay:.3s}
+  @keyframes bounce{0%,80%,100%{transform:translateY(0);opacity:.4}40%{transform:translateY(-7px);opacity:1}}
+
+  .result{
+    margin-top:18px;display:none;
+    background:#fff;border-radius:22px;padding:16px 18px;
+    border:1px solid rgba(228,88,127,.18);
+    box-shadow:0 16px 34px -22px rgba(178,58,99,.6);
+    text-align:right;
+  }
+  .result.on{display:block;animation:popIn .5s cubic-bezier(.2,.9,.2,1) both}
+  @keyframes popIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+  .result-row{display:flex;align-items:center;gap:12px}
+  .result-thumb{
+    width:46px;height:46px;border-radius:14px;flex:none;
+    background:linear-gradient(135deg,#ffd3e2,#ffe8d5);
+    display:grid;place-items:center;font-size:20px;
+  }
+  .result-title{font-weight:700;font-size:15.5px}
+  .result-sub{font-size:13px;color:#9b6f80;margin-top:2px}
+  .result .btn{margin-top:14px;width:100%;justify-content:center}
+
+  /* ---------- 2. opening ---------- */
+  #s-open{text-align:center}
+  .env{
+    position:relative;margin:0 auto 6px;width:100%;
+    border-radius:32px;padding:34px 20px 30px;
+    background:
+      radial-gradient(90% 70% at 50% 0%, rgba(255,255,255,.95), rgba(255,255,255,.35) 70%),
+      linear-gradient(160deg,#fff2f6,#ffe0ea 60%,#ffd8e6);
+    border:1px solid rgba(255,255,255,.9);
+    box-shadow:0 26px 60px -30px rgba(160,60,100,.6), inset 0 1px 0 #fff;
+    overflow:hidden;
+  }
+  .env::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(circle at 50% 120%, rgba(228,88,127,.16), transparent 60%);
+  }
+  .env .to{font-size:13px;letter-spacing:.12em;color:#bb8b9d}
+  .name{
+    font-family:var(--font-display);font-weight:700;
+    font-size:clamp(46px,15vw,64px);line-height:1.25;
+    color:var(--rose-deep);
+    margin:6px 0 4px;
+    text-shadow:0 2px 0 rgba(255,255,255,.9), 0 14px 30px rgba(178,58,99,.28);
+  }
+  .name .dotheart{font-size:.45em;vertical-align:.55em;margin-inline-start:.1em;color:var(--rose)}
+  .env .line{font-size:15.5px;color:#7d4f63;max-width:19em;margin:10px auto 0;line-height:1.95}
+  .seal{
+    margin:22px auto 0;width:78px;height:78px;border-radius:50%;
+    border:0;cursor:pointer;
+    background:linear-gradient(150deg,#f487a6,#d94e78 60%,#a83259);
+    color:#fff;font-size:26px;
+    display:grid;place-items:center;
+    box-shadow:0 18px 30px -14px rgba(178,58,99,.85), inset 0 2px 0 rgba(255,255,255,.4);
+    transition:transform .2s ease;
+    animation:pulseSeal 2.8s ease-in-out infinite;
+  }
+  .seal:active{transform:scale(.94)}
+  @keyframes pulseSeal{0%,100%{box-shadow:0 18px 30px -14px rgba(178,58,99,.85), inset 0 2px 0 rgba(255,255,255,.4), 0 0 0 0 rgba(228,88,127,.35)}50%{box-shadow:0 18px 30px -14px rgba(178,58,99,.85), inset 0 2px 0 rgba(255,255,255,.4), 0 0 0 14px rgba(228,88,127,0)}}
+  .seal-cap{margin-top:10px;font-size:12.5px;color:#b3839a}
+
+  /* ---------- 3. new year ---------- */
+  #s-ny{text-align:center}
+  .ny-year{
+    font-family:var(--font-body);font-weight:800;letter-spacing:.01em;
+    font-size:clamp(54px,17vw,76px);line-height:1.1;
+    background:linear-gradient(160deg,#f292b0,var(--rose) 40%,#8f2a52);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 12px 22px rgba(178,58,99,.28));
+    margin-bottom:2px;
+  }
+  .ny-year small{display:block;font-family:var(--font-body);font-weight:400;font-size:12px;letter-spacing:.4em;color:#bb8b9d;margin-top:6px}
+  .ny-line{font-size:17px;line-height:2;color:#6d4356;margin:16px auto 4px;max-width:18em}
+  .ny-line b{color:var(--rose-deep)}
+  .divider{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    margin:20px 0;color:#e0a9bd;font-size:12px;
+  }
+  .divider::before,.divider::after{content:"";height:1px;width:52px;background:linear-gradient(90deg,transparent,#e9b9c9,transparent)}
+
+  /* ---------- 4. counters ---------- */
+  #s-count{text-align:center}
+  .count-title{font-family:var(--font-display);font-size:26px;color:var(--rose-deep);margin-bottom:6px}
+  .tiles{display:grid;gap:12px;margin-top:18px}
+  .tile{
+    background:#fff;border-radius:20px;padding:16px 18px;
+    border:1px solid rgba(228,88,127,.14);
+    box-shadow:0 14px 30px -24px rgba(178,58,99,.7);
+    display:flex;align-items:center;gap:14px;text-align:right;
+  }
+  .tile .num{
+    font-family:var(--font-display);font-weight:700;font-size:30px;line-height:1;
+    color:var(--rose-deep);min-width:1.6em;
+  }
+  .tile .lbl{font-size:13.5px;color:#8a6072;line-height:1.6}
+  .tile .lbl b{display:block;font-size:14.5px;color:#5c3346;font-weight:700}
+  .tile .ico{font-size:18px;margin-inline-start:auto;opacity:.45}
+  .tile .ico svg{width:18px;height:18px;display:block}
+  .cd{display:flex;gap:8px;justify-content:center;margin-top:6px}
+  .cd .u{
+    background:linear-gradient(160deg,#fff,#ffeef4);
+    border:1px solid rgba(228,88,127,.18);border-radius:16px;
+    padding:10px 12px;min-width:64px;
+    box-shadow:0 10px 22px -18px rgba(178,58,99,.8);
+  }
+  .cd .u b{display:block;font-family:var(--font-display);font-size:24px;color:var(--rose-deep);line-height:1.2}
+  .cd .u span{font-size:11px;color:#a97a8c}
+
+  /* ---------- 5. cards ---------- */
+  #s-cards{display:flex;flex-direction:column;justify-content:center;min-height:100%}
+  .deck{position:relative}
+  .msg{
+    display:none;
+    background:linear-gradient(165deg,#ffffff,#fff7fa 70%,#fff0f5);
+    border:1px solid rgba(255,255,255,.9);
+    border-radius:28px;
+    box-shadow:0 26px 55px -30px rgba(160,60,100,.65), 0 2px 0 rgba(255,255,255,.9) inset;
+    padding:34px 24px 28px;
+    text-align:center;
+    position:relative;
+  }
+  .msg.on{display:block;animation:cardIn .55s cubic-bezier(.2,.85,.2,1) both}
+  @keyframes cardIn{from{opacity:0;transform:translateY(26px) rotate(-1.2deg) scale(.97)}to{opacity:1;transform:none}}
+  .msg .q{font-size:26px;line-height:1;color:#f0b6c8;font-family:var(--font-display)}
+  .msg .body{
+    font-family:var(--font-body);font-weight:600;
+    font-size:clamp(18.5px,4.9vw,22px);line-height:2.05;color:#4f2739;
+    margin:12px 0 0;letter-spacing:-.003em;
+  }
+  .msg .body em{font-style:normal;color:var(--rose-deep);font-weight:700}
+  .msg .meta{margin-top:16px;font-size:12.5px;color:#b3839a;letter-spacing:.02em}
+  .deck-nav{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:16px}
+  .dots{display:flex;gap:6px;align-items:center}
+  .dots i{width:6px;height:6px;border-radius:50%;background:#e9c3d1;transition:all .3s ease}
+  .dots i.on{width:20px;border-radius:6px;background:var(--rose)}
+  .tap-next{
+    border:0;background:transparent;color:var(--rose-deep);font-family:var(--font-body);
+    font-weight:700;font-size:14.5px;display:inline-flex;align-items:center;gap:7px;cursor:pointer;padding:8px 4px;
+  }
+  .tap-next .arw{transition:transform .25s ease}
+  .tap-next:active .arw{transform:translateX(-4px)}
+
+  /* ---------- 6. photos + close ---------- */
+  #s-photos{text-align:center}
+  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .ph{
+    position:relative;border-radius:18px;overflow:hidden;
+    aspect-ratio:3/4;
+    background:linear-gradient(150deg,#ffe6ee,#ffeede 60%,#fdf0e6);
+    border:1px solid rgba(255,255,255,.9);
+    box-shadow:0 14px 30px -22px rgba(160,60,100,.7);
+  }
+
+  .ph .cap{
+    position:absolute;inset-inline:0;bottom:0;
+    padding:16px 10px 8px;font-size:11.5px;color:#fff;
+    background:linear-gradient(0deg,rgba(74,34,54,.62),transparent);
+    text-align:center;
+  }
+  .ph:not(.has-img) .cap{
+    color:#95627a;
+    background:linear-gradient(0deg,rgba(255,255,255,.94),rgba(255,255,255,0));
+    padding-bottom:12px;
+  }
+
+  .close-line{
+  .ph img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .6s ease}
+  .ph img.ready{opacity:1}
+  .ph .ph-fallback{
+    position:absolute;inset:0;display:grid;place-items:center;
+    color:#e3a5ba;font-size:26px;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(255,255,255,.9), transparent 55%),
+      linear-gradient(150deg,#ffe3ec,#ffece0 70%,#fbe8f1);
+  }
+  .ph .ph-fallback::after{
+    content:"";position:absolute;inset:10px;border:1px dashed rgba(228,88,127,.28);border-radius:12px;
+  }
+
+  .close-line{
+    font-family:var(--font-display);font-size:clamp(22px,6vw,28px);line-height:1.8;
+    color:var(--rose-deep);margin:26px 0 4px;
+  }
+  .sign{font-size:14px;color:#a97a8c;margin-top:2px}
+  .foot{margin-top:26px;font-size:11px;color:#c9a3b1;letter-spacing:.04em}
+
+  /* ---------- small helpers ---------- */
+  .center{text-align:center}
+  .mt-18{margin-top:18px}
+  .fade-in{animation:popIn .6s ease both}
+  .reveal{opacity:0;transform:translateY(14px)}
+  .reveal.in{opacity:1;transform:none;transition:opacity .7s ease,transform .7s ease}
+
+  @media (min-width:700px){
+    body{background-attachment:fixed}
+    .stage{padding:34px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  }
+</style>
+</head>
+<body>
+
+<div class="hearts" aria-hidden="true">
+  <i style="left:6%;animation-duration:15s;animation-delay:0s"></i>
+  <i style="left:16%;animation-duration:19s;animation-delay:2s"></i>
+  <i style="left:27%;animation-duration:13s;animation-delay:5s"></i>
+  <i style="left:38%;animation-duration:21s;animation-delay:1s"></i>
+  <i style="left:47%;animation-duration:17s;animation-delay:7s"></i>
+  <i style="left:58%;animation-duration:14s;animation-delay:3s"></i>
+  <i style="left:67%;animation-duration:22s;animation-delay:9s"></i>
+  <i style="left:76%;animation-duration:16s;animation-delay:4s"></i>
+  <i style="left:85%;animation-duration:18s;animation-delay:6s"></i>
+  <i style="left:93%;animation-duration:13s;animation-delay:8s"></i>
+  <i style="left:22%;animation-duration:24s;animation-delay:11s"></i>
+  <i style="left:71%;animation-duration:20s;animation-delay:12s"></i>
+</div>
+
+<main class="stage">
+
+  <!-- 1) search -->
+  <section class="screen is-active" id="s-search" aria-label="بحث">
+    <div class="card search-wrap">
+      <div class="kicker">هدية · ٢٠٢٧</div>
+      <h2 style="font-size:24px;color:var(--plum);margin-bottom:6px">دوّري على اسمك</h2>
+      <p class="muted" style="margin-bottom:20px">في حاجة صغيرة مستنياكي… اكتبي اسمك الأول.</p>
+
+      <form class="search-box" id="searchForm" autocomplete="off">
+        <input id="searchInput" type="text" inputmode="text" placeholder="اكتبي اسمك هنا" aria-label="اسمك" maxlength="24">
+        <button class="search-go" type="submit" aria-label="بحث">&#128269;</button>
+      </form>
+
+      <div class="search-hint" id="searchHint"></div>
+
+      <div class="searching" id="searching">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span id="searchingText" style="margin-inline-start:6px">بندوّر…</span>
+      </div>
+
+      <div class="result" id="result">
+        <div class="result-row">
+          <div class="result-thumb"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#d1547b" stroke-width="1.8"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg></div>
+          <div>
+            <div class="result-title" id="resultTitle">لقيناها</div>
+            <div class="result-sub">حاجة صغيرة معمولة مخصوص ليكي</div>
+          </div>
+        </div>
+        <button class="btn" id="openResult" type="button">افتحي <span class="ic">❤</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2) opening -->
+  <section class="screen" id="s-open" aria-label="الافتتاحية">
+    <div class="env">
+      <div class="to">إلى</div>
+      <div class="name">هاجر<span class="dotheart">❤</span></div>
+      <p class="line">النهارده آخر يوم في السنة… وأنا عندي حاجة صغيرة عايز أقولها قبل ما تبدأ اللي بعدها.</p>
+      <button class="seal" id="openSeal" aria-label="افتحي الرسالة">❤</button>
+      <div class="seal-cap">دوسي على القلب</div>
+    </div>
+  </section>
+
+  <!-- 3) new year -->
+  <section class="screen" id="s-ny" aria-label="رأس السنة">
+    <div class="card">
+      <div class="ny-year">٢٠٢٧<small>سنة جديدة</small></div>
+      <p class="ny-line">السنة اللي فاتت كانت أحلى سنة في حياتي، مش عشان حاجة حصلت فيها… عشان <b>إنتي</b> كنتي فيها.</p>
+      <div class="divider">❦</div>
+      <p class="ny-line" style="font-size:15.5px;color:#8a6072">فخليني أوريكي بالأرقام إحنا مشينا قد إيه مع بعض.</p>
+      <button class="btn mt-18" id="toCount" type="button">يلا نشوف <span class="ic">→</span></button>
+    </div>
+  </section>
+
+  <!-- 4) counters -->
+  <section class="screen" id="s-count" aria-label="عداد">
+    <div class="card">
+      <div class="count-title">إحنا مع بعض</div>
+      <p class="muted">من أول يوم… وكل يوم بيتزوّد.</p>
+
+      <div class="tiles">
+        <div class="tile">
+          <div class="num" id="daysMet">—</div>
+          <div class="lbl"><b>يوم</b>من أول مرة شفتك فيها<br><span style="font-size:12px;color:#b3839a">١ أغسطس ٢٠٢٦</span></div>
+          <div class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.4-7-9.3A4.2 4.2 0 0 1 12 8a4.2 4.2 0 0 1 7 3.7C19 16.6 12 21 12 21z"/></svg></div>
+        </div>
+        <div class="tile">
+          <div class="num" id="daysEng">—</div>
+          <div class="lbl"><b>يوم</b>من يوم خطوبتنا<br><span style="font-size:12px;color:#b3839a">١١ سبتمبر ٢٠٢٦</span></div>
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="14" r="6"/><path d="M9 9L7 3l5 3 5-3-2 6"/></svg></div>
+        </div>
+      </div>
+
+      <div class="divider">باقي على السنة الجديدة</div>
+      <div class="cd" id="cd">
+        <div class="u"><b id="cdD">0</b><span>يوم</span></div>
+        <div class="u"><b id="cdH">0</b><span>ساعة</span></div>
+        <div class="u"><b id="cdM">0</b><span>دقيقة</span></div>
+        <div class="u"><b id="cdS">0</b><span>ثانية</span></div>
+      </div>
+
+      <button class="btn mt-18" id="toCards" type="button">كمّلي معايا <span class="ic">→</span></button>
+    </div>
+  </section>
+
+  <!-- 5) message cards -->
+  <section class="screen" id="s-cards" aria-label="رسايل">
+    <div class="deck" id="deck">
+      <!-- cards injected by JS -->
+    </div>
+    <div class="deck-nav">
+      <div class="dots" id="dots"></div>
+      <button class="tap-next" id="nextBtn" type="button">التالي <span class="arw">←</span></button>
+    </div>
+  </section>
+
+  <!-- 6) photos + closing -->
+  <section class="screen" id="s-photos" aria-label="صور">
+    <div class="card">
+      <div class="kicker">آخر حاجة</div>
+      <h2 style="font-size:22px;color:var(--plum)">فاضل صور… وأنا بحبها أكتر من أي حاجة</h2>
+      <div class="gallery" id="gallery"></div>
+      <p class="close-line">كل سنة وإنتي معايا يا وتيني ❤</p>
+      <div class="sign">— خالد</div>
+      <div class="foot">٣١ / ١٢ / ٢٠٢٦</div>
+      <button class="btn ghost" id="againBtn" type="button" style="margin-top:20px">من الأول</button>
+    </div>
+  </section>
+
+</main>
+
+<script>
+/* ============================================================
+   الصور: حطّي الصور في مجلد images بنفس الأسماء دي
+   (لو الصورة مش موجودة، المكان بيظهر بشكل حلو من غيرها)
+   ============================================================ */
+const PHOTOS = [
+  { file: "images/photo-01.jpg", caption: "صور الظل بتاعتنا" },
+  { file: "images/photo-02.jpg", caption: "أول يوم شفتك" },
+  { file: "images/photo-03.jpg", caption: "يوم الخطوبة" },
+  { file: "images/photo-04.jpg", caption: "إحنا الاتنين" },
+  { file: "images/photo-05.jpg", caption: "أحلى أيام" },
+  { file: "images/photo-06.jpg", caption: "لسه في كتير جاي" }
+];
+
+/* ============================================================
+   الرسايل
+   ============================================================ */
+const MESSAGES = [
+  { q: "١ أغسطس", body: "أول يوم شفتك فيه… حسّيت إن السنة بدأت من هناك، مش من يناير.", meta: "أول مرة شفتك" },
+  { q: "بعدها", body: "وكل يوم بعد كده بقى ليه طعم تاني، لأنك فيه.", meta: "من غير ما تعرفي" },
+  { q: "١١ سبتمبر", body: "يوم خطوبتنا… اليوم اللي بقيتي فيه <em>رسميًا بتاعتي</em>.", meta: "أحلى «أه» سمعتها" },
+  { q: "وتيني", body: "إنتي <em>وتيني</em>… الشريان اللي أنا عايش بيه، ولو وقف أنا بوقف.", meta: "الكلمة اللي مش بتتقال لحد تاني" },
+  { q: "صور الظل", body: "صور الظل بتاعتنا… بحبها أكتر من أي صورة، لأن فيها إحنا الاتنين بس.", meta: "من غير وشوش، وكل حاجة باينة" },
+  { q: "وعد", body: "أوعدك: ٢٠٢٧ كلها معاكي، وأنا اللي هخليها أحسن سنة في حياتك.", meta: "ده وعد، مش كلام" },
+  { q: "آخر حاجة", body: "كل سنة وإنتي معايا… وكل سنة وإنتي <em>وتيني</em>.", meta: "من خالد" }
+];
+
+/* ---------------- screens ---------------- */
+const screens = ["s-search","s-open","s-ny","s-count","s-cards","s-photos"];
+let current = "s-search";
+function show(id){
+  if(!screens.includes(id)) return;
+  document.getElementById(current).classList.remove("is-active");
+  const el = document.getElementById(id);
+  el.classList.add("is-active");
+  el.scrollTop = 0;
+  current = id;
+}
+
+/* ---------------- search ---------------- */
+const form = document.getElementById("searchForm");
+const input = document.getElementById("searchInput");
+const hint = document.getElementById("searchHint");
+const searching = document.getElementById("searching");
+const searchingText = document.getElementById("searchingText");
+const result = document.getElementById("result");
+const resultTitle = document.getElementById("resultTitle");
+let busy = false;
+
+form.addEventListener("submit", (e)=>{
+  e.preventDefault();
+  if(busy) return;
+  const name = input.value.trim();
+  if(!name){
+    form.classList.remove("shake");
+    void form.offsetWidth;
+    form.classList.add("shake");
+    hint.textContent = "اكتبي اسمك الأول 😊";
+    input.focus();
+    return;
+  }
+  busy = true;
+  hint.textContent = "";
+  result.classList.remove("on");
+  searchingText.textContent = "بندوّر على «" + name + "»…";
+  searching.classList.add("on");
+  setTimeout(()=>{
+    searching.classList.remove("on");
+    resultTitle.textContent = "لقيناكي يا " + name;
+    result.classList.add("on");
+    busy = false;
+  }, 1500);
+});
+
+document.getElementById("openResult").addEventListener("click", ()=> show("s-open"));
+document.getElementById("openSeal").addEventListener("click", ()=> show("s-ny"));
+document.getElementById("toCount").addEventListener("click", ()=> { startCounters(); show("s-count"); });
+document.getElementById("toCards").addEventListener("click", ()=> { show("s-cards"); renderCard(0); });
+document.getElementById("againBtn").addEventListener("click", ()=>{
+  input.value = ""; hint.textContent = "";
+  result.classList.remove("on");
+  show("s-search");
+});
+
+/* ---------------- counters ---------------- */
+const MET = new Date("2026-08-01T00:00:00+02:00");
+const ENG = new Date("2026-09-11T00:00:00+02:00");
+const NY  = new Date("2027-01-01T00:00:00+02:00");
+let counterTimer = null;
+
+function daysSince(d){
+  const ms = Date.now() - d.getTime();
+  return Math.max(0, Math.floor(ms / 86400000));
+}
+function pad(n){ return String(n).padStart(2,"0"); }
+
+function startCounters(){
+  const upd = ()=>{
+    document.getElementById("daysMet").textContent = daysSince(MET).toLocaleString("ar-EG");
+    document.getElementById("daysEng").textContent = daysSince(ENG).toLocaleString("ar-EG");
+
+    let diff = NY.getTime() - Date.now();
+    if(diff <= 0){
+      document.getElementById("cd").innerHTML = '<div style="font-size:16px;color:var(--rose-deep);font-weight:700">وصلت السنة الجديدة ❤</div>';
+      if(counterTimer){ clearInterval(counterTimer); counterTimer = null; }
+      return;
+    }
+    const s = Math.floor(diff/1000);
+    document.getElementById("cdD").textContent = Math.floor(s/86400).toLocaleString("ar-EG");
+    document.getElementById("cdH").textContent = Math.floor(s%86400/3600).toLocaleString("ar-EG");
+    document.getElementById("cdM").textContent = Math.floor(s%3600/60).toLocaleString("ar-EG");
+    document.getElementById("cdS").textContent = (s%60).toLocaleString("ar-EG");
+  };
+  upd();
+  if(!counterTimer) counterTimer = setInterval(upd, 1000);
+}
+
+/* ---------------- message cards ---------------- */
+const deck = document.getElementById("deck");
+const dotsEl = document.getElementById("dots");
+let cardIndex = 0;
+
+MESSAGES.forEach((m,i)=>{
+  const div = document.createElement("article");
+  div.className = "msg";
+  div.innerHTML =
+    '<div class="q">❝</div>' +
+    '<p class="body">' + m.body + '</p>' +
+    '<div class="meta">' + m.meta + '</div>';
+  if(i === MESSAGES.length-1){
+    div.innerHTML += '<button class="btn mt-18" id="finishBtn" type="button">آخر حاجة <span class="ic">❤</span></button>';
+  }
+  deck.appendChild(div);
+
+  const dot = document.createElement("i");
+  dotsEl.appendChild(dot);
+});
+
+function renderCard(i){
+  cardIndex = Math.max(0, Math.min(i, MESSAGES.length-1));
+  [...deck.children].forEach((c,idx)=> c.classList.toggle("on", idx === cardIndex));
+  [...dotsEl.children].forEach((d,idx)=> d.classList.toggle("on", idx === cardIndex));
+
+  const next = document.getElementById("nextBtn");
+  next.style.visibility = (cardIndex === MESSAGES.length-1) ? "hidden" : "visible";
+
+  const fin = document.getElementById("finishBtn");
+  if(fin) fin.onclick = ()=> { buildGallery(); show("s-photos"); };
+}
+
+document.getElementById("nextBtn").addEventListener("click", ()=> renderCard(cardIndex+1));
+deck.addEventListener("click", (e)=>{
+  if(e.target.closest("button")) return;
+  if(cardIndex < MESSAGES.length-1) renderCard(cardIndex+1);
+});
+let touchX = null;
+deck.addEventListener("touchstart", (e)=>{ touchX = e.touches[0].clientX; }, {passive:true});
+deck.addEventListener("touchend", (e)=>{
+  if(touchX === null) return;
+  const dx = e.changedTouches[0].clientX - touchX;
+  if(Math.abs(dx) > 45 && cardIndex < MESSAGES.length-1) renderCard(cardIndex+1);
+  touchX = null;
+}, {passive:true});
+
+/* ---------------- gallery ---------------- */
+function buildGallery(){
+  const g = document.getElementById("gallery");
+  if(g.dataset.built) return;
+  g.dataset.built = "1";
+  PHOTOS.forEach((p)=>{
+    const box = document.createElement("div");
+    box.className = "ph";
+    const fb = document.createElement("div");
+    fb.className = "ph-fallback";
+    fb.innerHTML = '<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="rgba(214,120,152,.65)" stroke-width="1.4"><path d="M12 20.5s-7.5-4.7-7.5-10A4.5 4.5 0 0 1 12 7.2a4.5 4.5 0 0 1 7.5 3.3c0 5.3-7.5 10-7.5 10z"/></svg>';
+    const img = document.createElement("img");
+    img.alt = p.caption;
+    img.loading = "lazy";
+    img.onload = ()=>{ img.classList.add("ready"); box.classList.add("has-img"); fb.style.display = "none"; };
+    img.onerror = ()=>{ img.remove(); };
+    img.src = p.file;
+    const cap = document.createElement("div");
+    cap.className = "cap";
+    cap.textContent = p.caption;
+    box.append(fb, img, cap);
+    g.appendChild(box);
+  });
+}
+
+/* ---------------- keyboard (desktop) ---------------- */
+document.addEventListener("keydown", (e)=>{
+  if(current === "s-cards"){
+    if(e.key === "ArrowLeft" || e.key === " "){ e.preventDefault(); if(cardIndex < MESSAGES.length-1) renderCard(cardIndex+1); }
+    if(e.key === "ArrowRight"){ e.preventDefault(); renderCard(cardIndex-1); }
+  }
+});
+
+/* first paint */
+startCounters();
+</script>
+</body>
+</html>
