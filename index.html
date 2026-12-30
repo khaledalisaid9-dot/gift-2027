@@ -347,6 +347,15 @@
     body{background-attachment:fixed}
     .stage{padding:34px}
   }
+  @media (max-width:360px){
+    .card{padding:22px 16px}
+    .tile{padding:14px;gap:10px}
+    .tile .num{font-size:26px}
+    .cd .u{min-width:58px;padding:9px 8px}
+    .cd .u b{font-size:21px}
+    .msg{padding:26px 18px 22px}
+    .name{font-size:clamp(40px,14vw,54px)}
+  }
   @media (prefers-reduced-motion:reduce){
     *{animation-duration:.01ms !important;transition-duration:.01ms !important}
   }
@@ -590,10 +599,13 @@ function startCounters(){
       return;
     }
     const s = Math.floor(diff/1000);
-    document.getElementById("cdD").textContent = Math.floor(s/86400).toLocaleString("ar-EG");
-    document.getElementById("cdH").textContent = Math.floor(s%86400/3600).toLocaleString("ar-EG");
-    document.getElementById("cdM").textContent = Math.floor(s%3600/60).toLocaleString("ar-EG");
-    document.getElementById("cdS").textContent = (s%60).toLocaleString("ar-EG");
+    const cdD = document.getElementById("cdD"), cdH = document.getElementById("cdH"),
+          cdM = document.getElementById("cdM"), cdS = document.getElementById("cdS");
+    if(!cdD || !cdH || !cdM || !cdS){ if(counterTimer){ clearInterval(counterTimer); counterTimer = null; } return; }
+    cdD.textContent = Math.floor(s/86400).toLocaleString("ar-EG");
+    cdH.textContent = Math.floor(s%86400/3600).toLocaleString("ar-EG");
+    cdM.textContent = Math.floor(s%3600/60).toLocaleString("ar-EG");
+    cdS.textContent = (s%60).toLocaleString("ar-EG");
   };
   upd();
   if(!counterTimer) counterTimer = setInterval(upd, 1000);
